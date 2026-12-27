@@ -3,6 +3,7 @@ import { email, z } from "zod";
 const schema = z.object({
   PORT: z.coerce.number().default(3000),
   CLIENT_URLS: z.string(),
+  FRONTEND_URL: z.string(),
   MONGO_URI: z.string(),
   JWT_SECRET: z.string(),
   SECRET_ENCRYPTION_KEY: z
