@@ -16,12 +16,22 @@ logger.info({
   message: `url: ${frontendUrl}`,
 });
 
+const allowedOrigins =
+  process.env.CLIENT_URLS?.split(",").map((url) => url.trim()) ?? [];
+
 app.use(
   cors({
-    origin: frontendUrl,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      callback(new Error("CORS origin not allowed"));
+    },
     credentials: true,
   }),
 );
+
 app.use(express.json());
 app.use(cookieParser());
 app.use(helmet());
